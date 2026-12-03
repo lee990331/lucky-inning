@@ -1,0 +1,323 @@
+/* 폰트(Noto Sans KR)는 index.html에서 preconnect + link로 불러온다(@import보다 요청이 빨리 시작됨) */
+
+/* ── 토큰 ── */
+/* 브랜드 빨강은 하나(--red = 티켓 빨강). 눌림·hover만 --red-dark로 명도 차이를 준다. */
+:root{--paper:#fffefa;--white:#fff;--ink:#292b28;--muted:#66695f;--red:#b3262b;--red-dark:#951e23;--red-soft:#fbe9e7;--line:#e5e6de;--soft:#f3f4ee;--win:#d82023;--draw:#73766f;--loss:#2064d9;--tk-red:var(--red);--tk-ink:#1d1e1b;--tk-paper:#fff;--tk-line:#ebe5da}
+
+/* ── 기본 ── */
+*{box-sizing:border-box}
+body{margin:0;background:#f0efec;color:var(--ink);font:14px 'Noto Sans KR',sans-serif;letter-spacing:-.4px}
+button,input,select,textarea{font:inherit}
+button,a{-webkit-tap-highlight-color:transparent}
+button{cursor:pointer;transition:background .15s}
+a{color:inherit;text-decoration:none}
+button:focus-visible,a:focus-visible{outline:2px solid var(--red);outline-offset:4px}
+header,main,footer{max-width:480px;margin:auto;background:var(--paper)}
+/* 헤더는 84px이지만 기존 본문 최소 높이는 77px 기준이므로 표시를 보존한다. */
+main{padding:0 26px 40px}
+.page{display:none}
+.page.active{display:block;animation:appear .2s}
+h2{font-size:19px;font-weight:700;letter-spacing:-.7px;margin:7px 0 0}
+/* 버튼 체계: 주요 완료 행동 = 빨간 캡슐(.primary), 보조 = 테두리 캡슐(.outline) · 글자 링크(.link-button).
+   입체 그림자는 가장 중요한 버튼(티켓 저장)에만 쓴다. */
+.primary{border:0;background:var(--red);color:#fff;border-radius:999px;padding:14px 22px;font-weight:700;font-size:15px;display:flex;align-items:center;justify-content:center;gap:10px;min-height:52px;transition:background .15s,transform .1s}
+.primary:hover{background:var(--red-dark)}
+.primary:active{transform:translateY(1px)}
+.text-button{color:var(--ink);background:none;border:0;font-size:11px;font-weight:600;padding:0;min-height:30px}
+.outline{background:var(--white);border:1px solid var(--tk-line);border-radius:999px;padding:11px 18px;color:var(--ink);font-size:13px;font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px}
+.outline:hover:not(:disabled){border-color:var(--red);color:var(--red)}
+.link-button{border:0;background:none;padding:0 4px;min-height:44px;color:var(--red);font-weight:700;font-size:13px}
+/* 탭 제목은 모두 같은 크기·굵기. 강한 강조는 점수·운세 문구·궁합 %에만 남긴다. */
+.page-heading{padding:26px 0 22px}
+.page-heading h1{font-size:28px;font-weight:800;letter-spacing:-1.2px;line-height:1.35;margin:0 0 8px;color:var(--tk-ink)}
+.page-heading p{font-size:13px;line-height:1.8;color:var(--muted);margin:0}
+.match-layout,.diary-layout{display:grid;gap:20px;padding-bottom:30px}
+.panel{padding:24px 0;background:none;border:0;border-top:1px solid var(--line);border-radius:0}
+.panel h2{font-size:16px;font-weight:500;margin:0 0 19px}
+label{display:block;font-size:12px;font-weight:600;margin:22px 0 8px}
+input,select,textarea{width:100%;background:#fff;border:1px solid #e8e4dd;border-radius:6px;padding:12px;min-height:48px;color:var(--ink);outline-color:var(--red);font-size:14px}
+input::placeholder,textarea::placeholder{color:#aaa49a}
+textarea{resize:vertical}
+.form-note{font-size:11px!important;line-height:1.9!important;color:var(--muted)!important;margin:16px 0}
+.panel .primary{width:100%;margin-top:22px}
+
+/* ── 헤더·탭 ── */
+header{height:84px;padding:24px 26px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between}
+.brand{font-size:18px;font-weight:800;letter-spacing:-1px;display:flex;align-items:center;gap:8px}
+.brand-logo{gap:0}
+.brand-logo img{display:block;height:38px;width:auto}
+.profile-button{border:0;background:#f1f2ec;color:#42463e;border-radius:50%;width:38px;height:38px;overflow:hidden;font-size:0;display:grid;place-items:center}
+.profile-button svg{width:21px;height:21px}
+.profile-button:hover{background:#e8ebe2}
+nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;background:#ffffffed;backdrop-filter:blur(12px);z-index:5;display:flex;justify-content:space-around;padding:10px 12px calc(10px + env(safe-area-inset-bottom));border-top:1px solid var(--line)}
+.nav{display:flex;align-items:center;flex-direction:column;gap:5px;background:none;border:0;color:#6b6a66;font-size:10px;font-weight:500;padding:3px 20px}
+.nav svg{width:23px;height:23px;stroke:currentColor;stroke-width:1.6;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.nav.active{color:var(--red);font-weight:700}
+footer{padding:0 26px 100px;border:0;color:var(--muted)}
+footer .brand{font-size:11px;font-weight:600;letter-spacing:.5px;color:var(--ink)}
+footer .footer-logo{display:inline-flex;padding-top:22px;border-top:1px solid var(--line);width:100%}footer .footer-logo img{height:24px;width:auto;opacity:.85}
+footer p{display:none;font-size:10px;margin:8px 0}
+footer small{display:block;margin-top:10px;font-size:10px;line-height:1.9;color:var(--muted)}
+
+/* ── 티켓 ── */
+.today-head{padding:26px 0 18px}
+.today-date{display:block;font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.today-head h1{margin:6px 0 0;font-size:28px;font-weight:800;letter-spacing:-1.2px;line-height:1.35;color:var(--tk-ink)}
+.ticket{position:relative;background:var(--tk-paper);border:1px solid var(--tk-line);border-radius:20px;box-shadow:0 14px 28px -14px #5a463240,0 2px 0 #efe9df}
+.ticket-main{position:relative;padding:22px 22px 20px;text-align:center}
+.ticket-label{display:block;font-size:13px;font-weight:700;color:var(--tk-red)}
+/* 점수는 라벨·운세 문구와 같은 가운데 정렬, 캐릭터는 오른쪽 위에 겹치지 않게 */
+.ticket-score{position:relative;display:flex;align-items:center;justify-content:center;min-height:132px;margin-top:4px;text-align:center}
+.ticket-score>strong{font:900 75px/1 'Noto Sans KR',Arial,sans-serif;letter-spacing:-4px;color:var(--tk-red);text-shadow:0 4px 0 #8e1b1f33,0 10px 18px #b3262b22;font-variant-numeric:tabular-nums;margin-top:6px}
+.ticket-char{position:absolute;right:-30px;top:-34px;width:128px;height:128px;object-fit:contain;filter:drop-shadow(0 8px 8px #5a463226);animation:bob 3.2s ease-in-out infinite}
+.ticket-title{margin:12px 0 6px;font-size:22px;font-weight:900;letter-spacing:-1px;line-height:1.35;color:var(--tk-ink);word-break:keep-all}
+.ticket-title em{font-style:normal;color:var(--tk-red);white-space:nowrap} /* 강조 구간(예: 다음 타석)은 줄바꿈으로 쪼개지 않는다 */
+.ticket-title:focus{outline:none}
+.ticket-title:focus-visible{outline:2px solid var(--tk-red);outline-offset:4px;border-radius:4px}
+.ticket-desc{margin:0 auto;max-width:300px;font-size:13px;line-height:1.75;color:#4a4b45;word-break:keep-all}
+.ticket-status{display:inline-block;margin-top:12px;font-size:11px;color:var(--muted)}
+#page-today.is-preview .ticket-status{color:var(--tk-red)}
+#page-today.is-preview .ticket-score>strong{opacity:.9}
+.ticket-stub{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:2px dashed #cf7a73;margin:0 14px;padding:16px 0 18px}
+.ticket-stub:before,.ticket-stub:after{content:'';position:absolute;top:-16px;width:30px;height:30px;border-radius:50%;background:var(--paper);box-shadow:inset 0 0 0 1px var(--tk-line)}
+.ticket-stub:before{left:-30px;clip-path:inset(0 0 0 50%)}
+.ticket-stub:after{right:-30px;clip-path:inset(0 50% 0 0)}
+.stub-cell{display:flex;flex-direction:column;align-items:center;gap:6px;padding:0 6px;min-width:0;text-align:center}
+.stub-cell+.stub-cell{border-left:1px solid var(--tk-line)}
+.stub-label{font-size:11px;font-weight:700;color:var(--tk-red);white-space:nowrap}
+.stub-art{height:70px;display:grid;place-items:center;color:var(--tk-red)}
+.stub-art svg{width:50px;height:50px;stroke-width:1.6}
+.stub-img{width:68px;height:68px;object-fit:contain;filter:drop-shadow(0 4px 4px #0000001a)}
+.stub-emoji{font-size:44px;line-height:1}
+.stub-cell b{font-size:12px;font-weight:700;color:var(--tk-ink);overflow-wrap:anywhere;word-break:keep-all}
+.stub-cell .stub-sub{font-size:10px;letter-spacing:.6px;color:var(--muted);font-weight:600}
+.ticket.tear{animation:tear .45s cubic-bezier(.2,.9,.3,1.2)}
+.ticket-save{width:100%;margin-top:18px;min-height:54px;box-shadow:0 6px 0 #7d181c,0 12px 18px -8px #b3262b80;transition:transform .1s,box-shadow .1s,background .15s}
+.ticket-save:active{transform:translateY(3px);box-shadow:0 3px 0 #7d181c}
+.ticket-save:disabled{opacity:.6}
+.ticket-save svg,.ticket-actions svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ticket-save:not(.is-save) svg{display:none}
+.ticket-actions{display:flex;flex-wrap:wrap;justify-content:center;row-gap:4px;margin-top:14px}
+.ticket-actions button{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border:0;background:none;color:var(--tk-ink);font-size:13px}
+.ticket-actions button+button{border-left:1px solid var(--tk-line)}
+.ticket-actions button[hidden]{display:none}
+.profile-nudge{display:flex;align-items:center;gap:10px;margin:14px 0 6px;padding:10px 14px;background:var(--soft);border-radius:14px;font-size:12px}
+.profile-nudge[hidden]{display:none}
+.profile-nudge img{width:40px;height:40px;object-fit:contain;flex-shrink:0}
+.profile-nudge span{flex:1;min-width:0;color:#4a4b45}
+.profile-nudge button{border:0;background:none;color:var(--tk-red);font-weight:700;font-size:12px;text-decoration:underline;text-underline-offset:3px;min-height:40px;white-space:nowrap}
+
+/* ── 홈 하단 카드: 캐릭터가 있는 진입 카드, 카드 전체가 눌린다 ── */
+.promo-list{display:grid;gap:12px;margin:22px 0 8px}
+.promo-card{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 96px;align-items:center;gap:12px;padding:18px 20px;background:var(--tk-paper);border:1px solid var(--tk-line);border-radius:18px;transition:border-color .15s,transform .1s}
+.promo-card:hover{border-color:#e2c9c4}
+.promo-card:active{transform:scale(.99)}
+.promo-card h2{font-size:17px;font-weight:800;letter-spacing:-.6px;margin:0;color:var(--tk-ink)}
+.promo-card p{font-size:12px;color:var(--muted);line-height:1.7;margin:4px 0 6px}
+.promo-char{width:96px;height:96px;object-fit:contain;pointer-events:none} /* 확대 없이 칸 안에: 오른쪽 여백이 왼쪽(20px)과 같게 */
+/* 버튼을 카드 전체로 늘려 어디를 눌러도 이동(stretched link) */
+.promo-link{position:static;display:inline-flex;align-items:center;gap:4px;border:0;background:none;padding:0;min-height:36px;color:var(--red);font-weight:700;font-size:13px}
+.promo-link:after{content:'';position:absolute;inset:0;border-radius:18px}
+.promo-link:focus-visible{outline:none}
+.promo-link:focus-visible:after{outline:2px solid var(--red);outline-offset:2px}
+
+/* ── 팀 궁합: 궁합 티켓 ── */
+.match-quick{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 6px 6px 16px;background:var(--soft);border-radius:999px;font-size:13px;color:#4a4b45}
+.match-quick[hidden]{display:none}
+.match-quick b{color:var(--tk-ink)}
+.match-ticket{position:relative;background:var(--tk-paper);border:1px solid var(--tk-line);border-radius:20px;box-shadow:0 14px 28px -14px #5a463240,0 2px 0 #efe9df;overflow:visible}
+.match-ticket.is-empty{padding:26px 22px;text-align:center}
+.match-ticket.is-empty h2{font-size:17px;font-weight:800;margin:6px 0 6px}
+.match-ticket.is-empty p{font-size:13px;color:var(--muted);line-height:1.8;margin:0;word-break:keep-all}
+.match-empty-char{width:96px;height:96px;object-fit:contain;transform:scale(1.3)}
+/* 궁합 티켓 크기 순서: 팀 이름(답) > 궁합 %(근거) > 성향 > 설명 > 버튼. 숫자가 화면을 누르지 않게 줄이고 줄 사이를 넉넉히 */
+.mt-main{position:relative;padding:26px 24px 24px}
+.mt-label{display:block;font-size:12px;font-weight:700;letter-spacing:.2px;color:var(--red)}
+.mt-score{display:flex;align-items:baseline;gap:8px;margin-top:14px}
+.mt-score strong{margin-left:-3px;font:900 48px/1 'Noto Sans KR',Arial,sans-serif;letter-spacing:-1.5px; /* 숫자 글꼴의 왼쪽 여백만큼 당겨 시작선 맞춤 */color:var(--red);text-shadow:0 2px 0 #8e1b1f26}
+.mt-score strong small{font-size:24px;letter-spacing:0;margin-left:1px}
+.mt-score span{font-size:12px;font-weight:600;color:var(--muted)}
+.mt-char{position:absolute;right:10px;top:16px;width:118px;height:118px;object-fit:contain;filter:drop-shadow(0 6px 6px #5a463222)}
+.mt-team{display:flex;align-items:center;gap:10px;margin-top:4px} /* 성향(소제목)과 붙여 한 덩어리로 */
+.mt-team h2{font-size:18px;font-weight:800;letter-spacing:-.4px;margin:0;color:var(--tk-ink)}
+/* 성향은 알약 대신 팀 이름 위 소제목: 배경·안쪽 여백이 없어 세 줄의 왼쪽 시작선이 맞는다 */
+.mt-trait{display:block;margin-top:22px;color:var(--red);font-size:13px;font-weight:700;line-height:1.4}
+.mt-stub{position:relative;border-top:2px dashed #cf7a73;margin:0 16px;padding:22px 8px 20px}
+.mt-stub:before,.mt-stub:after{content:'';position:absolute;top:-16px;width:30px;height:30px;border-radius:50%;background:var(--paper);box-shadow:inset 0 0 0 1px var(--tk-line)}
+.mt-stub:before{left:-30px;clip-path:inset(0 0 0 50%)}
+.mt-stub:after{right:-30px;clip-path:inset(0 50% 0 0)}
+.mt-reason{font-size:13px;line-height:1.85;color:#4a4b45;margin:0 0 20px;word-break:keep-all}
+/* 절취선 아래 두 행동: 같은 너비·같은 모양으로 나란히 */
+.mt-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.mt-stub .outline{width:100%;gap:6px;padding:11px 10px;white-space:nowrap}
+.mt-stub .outline svg{width:16px;height:16px;flex-shrink:0;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.mt-stub .outline:disabled{cursor:default}
+.mt-stub .outline.is-mine{color:var(--red);border-color:#f0c9c4;background:var(--red-soft)}
+.mt-stub .outline.is-mine svg{fill:currentColor}
+.mt-stub .form-note{margin:10px 0 0;font-size:11px;text-align:center;color:var(--muted);word-break:keep-all}
+.mt-save:disabled{opacity:.5}
+.optional{font-weight:400;color:var(--muted)}
+
+/* ── 다이어리 ── */
+.jikgwan-fields[hidden]{display:none}
+.result-group{border:0;padding:0;margin:22px 0 0;display:flex;flex-wrap:wrap;gap:8px}
+.result-group legend{font-size:12px;margin-bottom:8px;padding:0}
+.result-group label{margin:0;display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:22px;background:#fff;font-size:13px;cursor:pointer}
+.result-group input{width:16px;height:16px;min-height:0;margin:0;accent-color:var(--red)}
+.result-group label:has(input:checked){border-color:var(--red);color:var(--red);font-weight:600}
+.result-group input:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.record-cancel{display:block;margin:10px auto 0;min-height:44px;font-size:12px;color:var(--muted)}
+.record-cancel[hidden]{display:none}
+.season{border-top:1px solid var(--line);padding:24px 0}
+.season-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.season-head h2{font-size:16px;font-weight:600;margin:0}
+.season-head span{font-size:11px;color:var(--muted)}
+.season-empty{font-size:12px;color:var(--muted);margin:10px 0 0;line-height:1.8}
+.season-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:16px 0 18px}
+.season-stat{background:var(--soft);border-radius:8px;padding:14px 12px;min-width:0}
+.season-stat span{display:block;font-size:11px;color:var(--muted)}
+.season-stat strong{display:block;font-size:22px;font-weight:600;letter-spacing:-.5px;margin-top:4px;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.season-stat small{font-size:12px;font-weight:400;margin-left:2px;color:var(--muted)}
+.season-bar{display:flex;gap:2px;height:10px}
+.season-bar span{flex-basis:0;border-radius:4px}
+.season-bar .win,.season-legend .win{background:var(--win)}
+.season-bar .draw,.season-legend .draw{background:var(--draw)}
+.season-bar .loss,.season-legend .loss{background:var(--loss)}
+.season-legend{display:flex;gap:16px;margin-top:10px;font-size:12px;color:var(--ink)}
+.season-legend span{display:inline-flex;align-items:center;gap:6px}
+.season-legend i{width:10px;height:10px;border-radius:3px;display:inline-block}
+.records-heading{display:flex;align-items:center;justify-content:space-between;margin:10px 0 17px}
+.records-heading h2{margin:0}
+.records-heading h2>span{font-size:14px;color:var(--red);margin-left:5px}
+.records-heading>span{font-size:9px;color:var(--muted)}
+.record{padding:22px 64px 22px 0;background:none;border:0;border-top:1px solid var(--line);border-radius:0;margin-bottom:12px;position:relative}
+.record-top{display:flex;justify-content:space-between;align-items:center;font-size:11px;color:var(--muted)}
+.record-actions{display:inline-flex;gap:4px}
+.record-actions button{min-height:44px;min-width:44px}
+.delete-record{border:0;background:none;color:#9c7b73;font-size:10px;padding:5px}
+.record h3{font-size:17px;overflow-wrap:anywhere;margin:13px 0}
+.record p{font-size:13px;color:var(--muted);line-height:1.9;white-space:pre-wrap;overflow-wrap:anywhere}
+.record-game{display:flex;align-items:center;gap:8px;font-size:13px;margin:4px 0 6px}
+.record-game b{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;color:#fff;font-size:12px}
+.result-win{background:var(--win)}
+.result-draw{background:var(--draw)}
+/* 승·무·패: 승 빨강·패 파랑은 캐릭터 모자 빨강(채도74·명도49)에 색상만 바꿈. 무는 관례대로 회색(흰 글자 대비 4.6:1) */
+.result-loss{background:var(--loss)}
+.record-mood{background:var(--soft);padding:6px 9px;border-radius:20px;font-size:10px}
+.record-char{position:absolute;right:0;top:46px;width:56px;height:56px;object-fit:contain}
+.empty-state{text-align:left;border:0;border-top:1px solid var(--line);background:none;border-radius:0;padding:24px 0}
+.empty-state h3{font-size:15px;font-weight:500}
+.empty-state p{font-size:12px;line-height:1.9;color:var(--muted)}
+.empty-char{display:block;width:96px;height:96px;object-fit:contain;margin-bottom:6px}
+.diary-hint[hidden]{display:none}
+.diary-hint{margin:14px 0 0!important}
+.recent-record{margin:4px 0 6px;display:grid;gap:2px} /* 회색 상자 없이 위 '팀 궁합' 카드 설명처럼 한 줄 글로 */
+.recent-meta{font-size:11px;color:var(--muted)}
+.recent-title{font-size:15px;font-weight:600}
+.recent-season{font-size:12px;color:var(--red)}
+.recent-empty{font-size:12px!important;line-height:1.7;margin:0!important;color:var(--muted);word-break:keep-all}
+.promo-card p,.recent-record{word-break:keep-all}
+.face-picker{border:0;padding:0;margin:22px 0 0}
+.face-picker legend{font-size:12px;font-weight:600;margin-bottom:8px;padding:0}
+.face-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.face-option{position:relative;margin:0;display:grid;place-items:center;aspect-ratio:1;overflow:hidden;border:1px solid var(--line);border-radius:14px;background:#fff;cursor:pointer;transition:border-color .15s,background .15s,transform .1s}
+.face-option input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer;z-index:1}
+/* 캐릭터 캔버스의 넓은 여백 때문에 기존 1.3배 확대를 유지한다. */
+.face-option img{width:100%;height:100%;object-fit:contain;transform:scale(1.3);pointer-events:none}
+.face-option:hover{background:#fbf8f3}
+/* :has() 미지원 시 클래스 폴백이 무효화되지 않도록 규칙을 분리한다. */
+.face-option.is-checked{border:2px solid var(--tk-red);background:#fff4f2;transform:scale(1.04)}
+.face-option:has(input:checked){border:2px solid var(--tk-red);background:#fff4f2;transform:scale(1.04)}
+.face-option.is-focus{outline:2px solid var(--tk-red);outline-offset:2px}
+.face-option:has(input:focus-visible){outline:2px solid var(--tk-red);outline-offset:2px}
+/* 선택 칸 오른쪽 위 체크 표시(테두리만으로는 잘 안 보여서) — 클래스·:has 규칙 분리 */
+.face-option:after{content:'';position:absolute;top:6px;right:6px;width:20px;height:20px;border-radius:50%;background:var(--red) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center/14px no-repeat;opacity:0;transform:scale(.6);transition:opacity .15s,transform .15s;z-index:2;pointer-events:none}
+.face-option.is-checked:after{opacity:1;transform:none}
+.face-option:has(input:checked):after{opacity:1;transform:none}
+/* 직관 "더 남기기" 접기 */
+.more-toggle{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;margin-top:16px;min-height:46px;border:1px dashed #d9cfc4;border-radius:14px;background:#fff;color:#4a4b45;font-size:13px;font-weight:600}
+.more-toggle[hidden]{display:none}
+.more-toggle:hover{border-color:var(--red);color:var(--red)}
+.more-plus{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--red-soft);color:var(--red);font-weight:800;transition:transform .2s}
+.more-toggle.is-open .more-plus{transform:rotate(45deg)}
+.extra-fields[hidden]{display:none}
+#diary-form-title:focus{outline:none}
+
+/* ── 달력 ── */
+.date-picker{position:relative}
+.date-source{position:absolute;width:1px;height:1px;min-height:0;padding:0;border:0;clip-path:inset(50%);overflow:hidden}
+.date-trigger{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:48px;padding:12px;border:1px solid #e8e4dd;background:#fff;border-radius:6px;color:var(--ink);font-size:14px;text-align:left;font-variant-numeric:tabular-nums}
+.date-trigger.is-empty{color:var(--muted);font-size:13px}
+.date-trigger[aria-expanded=true]{border-color:var(--red)}
+.date-trigger svg{width:19px;height:19px;fill:none;stroke:var(--muted);stroke-width:1.5;stroke-linecap:round;flex-shrink:0}
+.calendar{margin-top:8px;padding:14px;border:1px solid var(--line);border-radius:10px;background:#fff}
+.calendar[hidden]{display:none}
+.calendar-heading{display:flex;justify-content:space-between;align-items:center;font-size:11px;color:var(--muted);margin-bottom:6px}
+.calendar button{border:0;background:none;color:var(--ink)}
+.calendar-close{width:44px;height:44px;font-size:22px}
+.calendar-toolbar{display:flex;align-items:center;gap:4px;margin-bottom:15px}
+.calendar-prev,.calendar-next{width:32px;height:40px;font:24px Arial,sans-serif;flex-shrink:0}
+.calendar-selects{display:flex;gap:4px;flex:1;justify-content:center;min-width:0}
+.calendar-selects select{width:auto;min-width:0;min-height:40px;border:0;background:var(--soft);padding:6px;border-radius:5px;font-size:13px;font-weight:600}
+.calendar-week,.calendar-days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px;text-align:center}
+.calendar-week{font-size:11px;color:var(--muted);margin-bottom:8px}
+.calendar-week>span:first-child{color:var(--red)}
+.calendar-days button{height:44px;border-radius:6px;font-size:12px;font-variant-numeric:tabular-nums;padding:0}
+.calendar-days button:hover:not(:disabled){background:var(--soft)}
+.calendar-days button[aria-current=date]{box-shadow:inset 0 0 0 1px var(--line);font-weight:700}
+.calendar-days button[aria-pressed=true],.calendar-days button[aria-pressed=true]:hover{background:var(--red);color:#fff;box-shadow:none}
+.calendar button:disabled{color:#c9cbc5;cursor:default}
+.calendar-footer{display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--line);margin-top:14px;padding-top:8px;font-size:10px;color:var(--muted);gap:8px}
+.calendar-footer button{font-size:11px;color:var(--red);min-height:34px;padding:4px 8px}
+
+/* ── 대화상자·토스트 ── */
+dialog{width:420px;max-width:calc(100% - 32px);max-height:90vh;border:1px solid var(--line);border-radius:12px;padding:28px 24px;background:var(--paper);color:var(--ink)}
+dialog::backdrop{background:#3c35334a;backdrop-filter:blur(4px)}
+dialog h2{font-size:23px;margin:8px 0 12px}
+dialog p{font-size:12px;color:var(--muted);line-height:1.8}
+dialog .primary{width:100%;margin-top:22px}
+.dialog-close{position:absolute;right:15px;top:12px;background:none;border:0;font-size:27px;color:var(--muted);min-width:44px;min-height:44px}
+/* 대화상자 제목은 화면 낭독기가 먼저 읽도록 초기 포커스만 받는다(누르는 요소가 아니라 테두리는 그리지 않음) */
+dialog h2:focus,dialog h2:focus-visible{outline:none}
+/* 생일 입력 창: 티켓을 든 13 설렘을 가운데 크게 */
+#birth-dialog{text-align:center}
+#birth-dialog label{text-align:left}
+#birth-dialog .form-note{text-align:left}
+.dialog-hero{display:block;width:150px;height:150px;object-fit:contain;margin:-14px auto -6px;transform:scale(1.25);filter:drop-shadow(0 8px 8px #5a463226)}
+#toast{position:fixed;bottom:95px;left:50%;transform:translate(-50%,10px);max-width:calc(100% - 35px);width:max-content;background:#4c4641;color:white;z-index:10;border-radius:10px;padding:13px 18px;font-size:11px;opacity:0;pointer-events:none;transition:.2s;text-align:center}
+#toast.visible{opacity:1;transform:translate(-50%,0)}
+
+/* ── 반응형 ── */
+/* 휴대폰 폭에서는 화면 전체를 종이색으로(내용이 짧은 탭에서 푸터 아래가 회색으로 비치지 않게) */
+@media(max-width:480px){body{background:var(--paper)}}
+/* 360px 이하 작은 화면 */
+@media(max-width:360px){
+  header{padding-inline:20px}
+  main{padding-inline:20px}
+  .nav{padding-inline:15px}
+  .promo-card{grid-template-columns:minmax(0,1fr) 80px;padding:16px}
+  .promo-char{width:80px;height:80px}
+  .mt-char{width:100px;height:100px}
+  dialog{padding:24px 18px}
+  .calendar{padding:10px}
+  .brand-logo img{height:32px}
+  .face-grid{gap:6px}
+  .ticket-main{padding:18px 16px}
+  .ticket-score>strong{font-size:61px}
+  .ticket-char{width:104px;height:104px;top:-26px;right:-26px}
+  .ticket-title{font-size:19px}
+  .stub-label{font-size:10px}
+  .stub-img{width:54px;height:54px}
+  .stub-emoji{font-size:38px}
+}
+
+/* ── 모션 ── */
+@keyframes appear{from{opacity:.4;transform:translateY(4px)}to{opacity:1;transform:none}}
+@keyframes bob{50%{transform:translateY(-5px) rotate(-2deg)}}
+@keyframes tear{from{transform:translateY(14px) rotate(-1.5deg);opacity:.3}to{transform:none;opacity:1}}
+/* 원본 app의!important 전역 모션 억제는 ticket의 후속 규칙보다도 우선한다. */
+@media(prefers-reduced-motion:reduce){
+  *,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .ticket-char{animation:none}
+}
+
